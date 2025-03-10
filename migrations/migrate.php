@@ -23,3 +23,5 @@ $migrations = [
 foreach ($migrations as $migration) {
     require __DIR__ . "/$migration";
 }
+
+echo "Migraciones ejecutadas correctamente.\n";
