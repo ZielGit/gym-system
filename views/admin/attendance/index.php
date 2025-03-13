@@ -45,25 +45,22 @@ startSection('title'); ?>
                     <input type="hidden" id="id" name="id">
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-lg-12">
+                            <div class="col-md-12">
                                 <div class="form-group mb-3">
-                                    <input type="hidden" id="customer_id" name="customer_id" required>
                                     <label for="customers"><i class="fas fa-users"></i> Buscar Cliente</label>
-                                    <input type="text" id="customers" class="form-control" placeholder="Buscar..." required>
+                                    <select class="form-control" id="customers" required></select>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group mb-3">
                                     <label for="coaches"><i class="fas fa-user"></i> Buscar Entrenador</label>
-                                    <input type="hidden" id="coach_id" name="coach_id" required>
-                                    <input type="text" id="coaches" placeholder="Buscar..." class="form-control" required>
+                                    <select class="form-control" id="coaches" required></select>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group mb-3">
                                     <label for="routines"><i class="fas fa-list"></i> Buscar Rutina</label>
-                                    <input type="hidden" id="routine_id" name="routine_id" required>
-                                    <input type="text" id="routines" placeholder="Buscar..." class="form-control" required>
+                                    <select class="form-control" id="routines" required></select>
                                 </div>
                             </div>
                         </div>
@@ -127,9 +124,9 @@ startSection('title'); ?>
                     data: 'id',
                     render: function (data, type, full) {
                         if (full.status == 1) {
-                            return `<button type="button" class="btn btn-inverse-success btn-fw update-status" data-id="${data}" data-status="${full.status}">Entrada</button>`;
+                            return `<button type="button" class="btn btn-outline-success btn-fw update-status" data-id="${data}" data-status="${full.status}">Entrada</button>`;
                         } else {
-                            return `<button type="button" class="btn btn-inverse-danger btn-fw update-status" data-id="${data}" data-status="${full.status}" disabled>Salida</button>`;
+                            return `<button type="button" class="btn btn-outline-danger btn-fw" data-id="${data}" data-status="${full.status}" disabled>Salida</button>`;
                         }
                     }
                 },
@@ -150,11 +147,131 @@ startSection('title'); ?>
             ]
         });
 
+        $('#customers').select2({
+            placeholder: 'Buscar Cliente',
+            width: '100%',
+            language: {
+                noResults: function () {
+                    return "No hay resultado";
+                },
+                searching: function () {
+                    return "Buscando..";
+                }
+            },
+            allowClear: true,
+            closeOnSelect: true,
+            minimumInputLength: 2,
+            dropdownParent: $('#attendanceModal'),
+            ajax: {
+                url: `${api_admin_url}/customers`,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+                data: function (params) {
+                    return {
+                        search: params.term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: data.map(function (item) {
+                            return {
+                                id: item.id,
+                                text: `${item.name} ${item.lastname}`
+                            };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+
+        $('#coaches').select2({
+            placeholder: 'Buscar Entrenador',
+            width: '100%',
+            language: {
+                noResults: function () {
+                    return "No hay resultado";
+                },
+                searching: function () {
+                    return "Buscando..";
+                }
+            },
+            allowClear: true,
+            closeOnSelect: true,
+            minimumInputLength: 2,
+            dropdownParent: $('#attendanceModal'),
+            ajax: {
+                url: `${api_admin_url}/coaches`,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+                data: function (params) {
+                    return {
+                        search: params.term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: data.map(function (item) {
+                            return {
+                                id: item.id,
+                                text: `${item.name} ${item.paternal_surname} ${item.maternal_surname}`
+                            };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+
+        $('#routines').select2({
+            placeholder: 'Buscar Rutina',
+            width: '100%',
+            language: {
+                noResults: function () {
+                    return "No hay resultado";
+                },
+                searching: function () {
+                    return "Buscando..";
+                }
+            },
+            allowClear: true,
+            closeOnSelect: true,
+            minimumInputLength: 2,
+            dropdownParent: $('#attendanceModal'),
+            ajax: {
+                url: `${api_admin_url}/routines`,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+                data: function (params) {
+                    return {
+                        search: params.term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: data.map(function (item) {
+                            return {
+                                id: item.id,
+                                text: `${item.day} - ${item.description}`
+                            };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+
         $('#addModal').click(function () {
             document.getElementById("title").textContent = "Nueva Asistencia";
             document.getElementById("btnAccion").textContent = "Registrar";
             document.getElementById("frmAsistencia").reset();
             document.getElementById("id").value = "";
+            $('#customers').val(null).trigger('change');
+            $('#coaches').val(null).trigger('change');
+            $('#routines').val(null).trigger('change');
             $('#attendanceModal').modal('show');
         });
 
@@ -171,113 +288,27 @@ startSection('title'); ?>
                 dataType: "json",
                 success: function(response) {
                     document.getElementById("id").value = response.id;
-                    document.getElementById('customer_id').value = response.customer.id;
-                    document.getElementById("customers").value = response.customer.name + " " + response.customer.lastname;
-                    document.getElementById('coach_id').value = response.coach.id;
-                    document.getElementById("coaches").value = response.coach.name + " " + response.coach.paternal_surname + " " +response.coach.maternal_surname;
-                    document.getElementById('routine_id').value = response.routine.id;
-                    document.getElementById("routines").value = response.routine.day + " - " + response.routine.description;
+
+                    const customerOption = new Option(`${response.customer.name} ${response.customer.lastname}`, response.customer.id, true, true);
+                    $('#customers').append(customerOption).trigger('change');
+
+                    const coachOption = new Option(`${response.coach.name} ${response.coach.paternal_surname} ${response.coach.maternal_surname}`, response.coach.id, true, true);
+                    $('#coaches').append(coachOption).trigger('change');
+
+                    const routineOption = new Option(`${response.routine.day} - ${response.routine.description}`, response.routine.id, true, true);
+                    $('#routines').append(routineOption).trigger('change');
+
                     $('#attendanceModal').modal('show');
                 }
             });
         }
 
-        $("#customers").autocomplete({
-            minLength: 2,
-            source: function (request, response) {
-                $.ajax({
-                    url: `${api_admin_url}/customers`,
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                    },
-                    data: {
-                        search: request.term
-                    },
-                    dataType: "json",
-                    success: function (data) {
-                        let results = [];
-                        results = $.map(data, function(item) {
-                            return {
-                                label: `${item.name} ${item.lastname}`,
-                                id: item.id
-                            };
-                        })
-                        response(results);
-                    }
-                });
-            },
-            select: function (event, ui) {
-                document.getElementById('customer_id').value = ui.item.id;
-                // document.getElementById('customers').value = ui.item.label;
-            }
-        });
-
-        $("#coaches").autocomplete({
-            minLength: 2,
-            source: function (request, response) {
-                $.ajax({
-                    url: `${api_admin_url}/coaches`,
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                    },
-                    data: {
-                        search: request.term
-                    },
-                    dataType: "json",
-                    success: function (data) {
-                        let results = [];
-                        results = $.map(data, function(item) {
-                            return {
-                                label: `${item.name} ${item.paternal_surname} ${item.maternal_surname}`,
-                                id: item.id
-                            };
-                        })
-                        response(results);
-                    }
-                });
-            },
-            select: function (event, ui) {
-                document.getElementById('coach_id').value = ui.item.id;
-                // document.getElementById('coaches').value = ui.item.label;
-            }
-        });
-
-        $("#routines").autocomplete({
-            minLength: 2,
-            source: function (request, response) {
-                $.ajax({
-                    url: `${api_admin_url}/routines`,
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                    },
-                    data: {
-                        search: request.term
-                    },
-                    dataType: "json",
-                    success: function (data) {
-                        let results = [];
-                        results = $.map(data, function(item) {
-                            return {
-                                label: `${item.day} - ${item.description}`,
-                                id: item.id
-                            };
-                        })
-                        response(results);
-                    }
-                });
-            },
-            select: function (event, ui) {
-                document.getElementById('routine_id').value = ui.item.id;
-                // document.getElementById('routines').value = ui.item.label;
-            }
-        });
-
         function save(e) {
             e.preventDefault();
             const id = document.getElementById("id").value;
-            const customer_id = document.getElementById('customer_id').value;
-            const coach_id = document.getElementById('coach_id').value;
-            const routine_id = document.getElementById('routine_id').value;
+            const customer_id = document.getElementById('customers').value;
+            const coach_id = document.getElementById('coaches').value;
+            const routine_id = document.getElementById('routines').value;
 
             if (customer_id == '' || coach_id == '' || routine_id == '') {
                 alertas('Todo los campos son obligatorios', 'warning');
