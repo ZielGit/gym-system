@@ -3,7 +3,7 @@
 require_once realpath(__DIR__ . "/../../../core/ViewHelpers.php");
 
 startSection('title'); ?>
-    Clientes - Plan
+    Planes de clientes
 <?php endSection(); ?>
 <?php startSection('content'); ?>
     <button class="btn btn-outline-info mb-2" type="button" data-toggle="modal" data-target="#modalPago">Agregar Pago</button>

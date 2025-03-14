@@ -3,7 +3,7 @@
 require_once realpath(__DIR__ . "/../../../core/ViewHelpers.php");
 
 startSection('title'); ?>
-    Clientes - Ver Pagos
+    Pagos de clientes
 <?php endSection(); ?>
 <?php startSection('content'); ?>
     <div class="card shadow-lg">
