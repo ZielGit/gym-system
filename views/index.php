@@ -6,18 +6,28 @@ require_once realpath(__DIR__ . "/../core/ViewHelpers.php");
 startSection('title'); ?>
     Home
 <?php endSection(); ?>
+<?php startSection('styles'); ?>
+	<style>
+		.shadow-white {
+			text-shadow: 2px 2px white;
+		}
+		.shadow-dark {
+			text-shadow: 2px 2px black;
+		}
+	</style>
+<?php endSection(); ?>
 
 <?php startSection('content'); ?>
-	<section class="banner" style="background-image: url('/images/principal.jpg');">
+	<section class="banner">
 		<div class="container">
 			<div class="row">
 				<div class="col-lg-6 col-md-12 col-xl-7">
 					<div class="block">
 						<div class="divider mb-3"></div>
-						<span class="text-uppercase text-sm letter-spacing text-white">Ponte en forma</span>
+						<span class="text-uppercase text-sm letter-spacing font-weight-bold text-white shadow-dark">Ponte en forma</span>
 						<h1 class="mb-3 mt-3 shadow-white">Alcanza tu mejor versión.</h1>
 						
-						<p class="mb-4 pr-5 text-white">Entrena, supera tus límites y alcanza tus objetivos con un espacio equipado, entrenadores especializados y programas diseñados para mejorar tu fuerza, resistencia y bienestar.</p>
+						<p class="mb-4 pr-5 text-light shadow-dark">Entrena, supera tus límites y alcanza tus objetivos con un espacio equipado, entrenadores especializados y programas diseñados para mejorar tu fuerza, resistencia y bienestar.</p>
 					</div>
 				</div>
 			</div>
