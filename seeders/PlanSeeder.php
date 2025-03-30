@@ -10,7 +10,7 @@ class PlanSeeder
             'name' => 'Plan Básico',
             'description' => 'Acceso básico al gimnasio',
             'price' => 50.00,
-            'condition' => 'new',
+            'condition' => 'MENSUAL',
             'status' => 1,
         ]);
 
@@ -18,7 +18,7 @@ class PlanSeeder
             'name' => 'Plan Premium',
             'description' => 'Acceso completo al gimnasio',
             'price' => 100.00,
-            'condition' => 'new',
+            'condition' => 'MENSUAL',
             'status' => 1,
         ]);
 
@@ -26,7 +26,7 @@ class PlanSeeder
             'name' => 'Plan Anual',
             'description' => 'Membresía anual',
             'price' => 900.00,
-            'condition' => 'new',
+            'condition' => 'ANUAL',
             'status' => 1,
         ]);
 
@@ -34,7 +34,7 @@ class PlanSeeder
             'name' => 'Plan Estudiante',
             'description' => 'Plan con descuento para estudiantes',
             'price' => 40.00,
-            'condition' => 'new',
+            'condition' => 'MENSUAL',
             'status' => 1,
         ]);
     }

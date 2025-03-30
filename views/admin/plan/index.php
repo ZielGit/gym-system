@@ -65,7 +65,11 @@ startSection('title'); ?>
                             <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label for="condition"><i class="fas fa-list"></i> Condición</label>
-                                    <input id="condition" class="form-control" type="text" name="condition" required>
+                                    <select id="condition" class="form-control" name="condition" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="MENSUAL">Mensual</option>
+                                        <option value="ANUAL">Anual</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
